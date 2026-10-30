@@ -622,5 +622,80 @@ document.querySelectorAll('.nav-links a:not(.has-dropdown>a)').forEach(a=>{
   ]
 }
 </script>
+<script>
+/* WebMCP: expõe ações do site para agentes de IA (experimental; ignorado se o navegador não suportar) */
+(function () {
+  try {
+    var mc = (typeof document !== 'undefined' && document.modelContext) || (typeof navigator !== 'undefined' && navigator.modelContext);
+    if (!mc || typeof mc.registerTool !== 'function') return;
+    var WA = 'https://api.whatsapp.com/send/?phone=5543998204365';
+    var txt = function (o) { return { content: [{ type: 'text', text: typeof o === 'string' ? o : JSON.stringify(o, null, 2) }] }; };
+    var tools = [
+      {
+        name: 'obter_informacoes_da_psicologa',
+        description: 'Retorna quem é a psicóloga Kathlen Camila dos Santos (CRP 08/30135), públicos atendidos, abordagem, modalidades e formação.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+        execute: function () {
+          return txt({
+            nome: 'Kathlen Camila dos Santos',
+            crp: 'CRP 08/30135',
+            cidade: 'Londrina - PR',
+            publicos: ['Pessoas LGBTQIAPN+', 'Pessoas autistas (TEA)', 'Pessoas com TDAH', 'Neurodivergentes'],
+            abordagem: 'Terapia afirmativa; Análise do Comportamento (Terapia Analítico Comportamental) e Terapias Comportamentais Contextuais',
+            modalidades: ['Presencial (Centro, Londrina-PR)', 'Online'],
+            site: 'https://psicomkat.com.br/'
+          });
+        }
+      },
+      {
+        name: 'listar_servicos',
+        description: 'Lista os serviços oferecidos: psicoterapia individual e supervisão clínica.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+        execute: function () {
+          return txt([
+            { servico: 'Psicoterapia individual', para: 'Adolescentes e adultos', link: 'https://psicomkat.com.br/#psicoterapia' },
+            { servico: 'Supervisão clínica', para: 'Psicólogas/os em Terapia Afirmativa e interseccionalidades', link: 'https://psicomkat.com.br/#supervisao' }
+          ]);
+        }
+      },
+      {
+        name: 'obter_contato_e_agendamento',
+        description: 'Retorna telefone/WhatsApp, e-mail, endereço e o link para agendar uma conversa inicial. Valores e horários são combinados diretamente com a psicóloga.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+        execute: function () {
+          return txt({
+            whatsapp: '(43) 99820-4365',
+            link_agendamento: WA,
+            email: 'psicomkat@gmail.com',
+            endereco: 'R. Espírito Santo, 1784 - Centro, Londrina/PR',
+            instagram: 'https://www.instagram.com/psicomkat/'
+          });
+        }
+      },
+      {
+        name: 'ir_para_secao',
+        description: 'Rola a página até uma seção do site.',
+        inputSchema: {
+          type: 'object',
+          properties: { secao: { type: 'string', enum: ['sobre', 'servicos', 'psicoterapia', 'supervisao', 'materiais', 'contato'], description: 'Seção de destino' } },
+          required: ['secao']
+        },
+        execute: function (args) {
+          var el = args && document.getElementById(args.secao);
+          if (!el) return txt('Seção não encontrada.');
+          el.scrollIntoView({ behavior: 'smooth' });
+          return txt('Rolando até a seção ' + args.secao + '.');
+        }
+      }
+    ];
+    tools.forEach(function (t) {
+      try { mc.registerTool(t); } catch (e) { /* ferramenta já registrada ou API diferente */ }
+    });
+  } catch (e) { /* WebMCP indisponível */ }
+})();
+</script>
 </body>
 </html>
