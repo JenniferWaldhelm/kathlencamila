@@ -67,7 +67,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,251,232,
 .hamburger span{width:22px;height:2px;background:var(--brown);border-radius:2px;display:block;}
 
 /* ── HERO ── */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 4% 4rem;gap:3rem;position:relative;overflow:hidden;}
+.hero{min-height:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem max(4%,calc((100% - 1200px)/2)) 5rem;gap:3rem;position:relative;overflow:hidden;}
 .hero-bg{position:absolute;right:-100px;bottom:-80px;opacity:.04;pointer-events:none;}
 .eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;}
 .eyebrow::before{content:'';width:24px;height:1.5px;background:var(--gold-dark);display:block;}
