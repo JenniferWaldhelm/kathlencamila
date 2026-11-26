@@ -16,7 +16,10 @@
 <meta property="og:locale" content="pt_BR">
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://psicomkat.com.br/img/kathlen-camila-psicologa-londrina.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://psicomkat.com.br/img/kathlen-camila-psicologa-londrina.jpg">
 <meta name="twitter:title" content="Kathlen Camila dos Santos — Psicóloga Afirmativa em Londrina">
 <meta name="twitter:description" content="Atendimento psicológico afirmativo para pessoas LGBTQIAPN+, autismo e TDAH. Presencial em Londrina e online.">
 
@@ -252,6 +255,17 @@ footer{background:var(--green-dark);color:rgba(255,255,255,.7);padding:3rem 4%;d
   .photo-ring,.photo-wrap>img,.sobre-foto{animation:none;}
   .reveal{opacity:1;transform:none;}
 }
+
+#duvidas{padding:5rem 4%;}
+.faq-list{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem;}
+.faq-item{background:white;border:1px solid rgba(87,109,72,.12);border-radius:14px;padding:0 1.25rem;}
+.faq-item summary{cursor:pointer;list-style:none;font-weight:600;color:var(--green);font-size:.95rem;padding:1rem 1.5rem 1rem 0;position:relative;line-height:1.45;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{content:'+';position:absolute;right:0;top:.9rem;font-size:1.3rem;color:var(--gold-dark);line-height:1;}
+.faq-item[open] summary::after{content:'–';}
+.faq-item p{font-size:.9rem;color:var(--brown-light);line-height:1.75;padding-bottom:1.1rem;}
+.faq-more{margin-top:1.5rem;font-size:.9rem;color:var(--brown-light);line-height:1.7;}
+.faq-more a{color:var(--green);font-weight:600;}
 </style>
 </head>
 <body>
@@ -476,6 +490,25 @@ footer{background:var(--green-dark);color:rgba(255,255,255,.7);padding:3rem 4%;d
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="inner" style="max-width:800px;margin:0 auto">
+    <div class="sec-label reveal">Perguntas frequentes</div>
+    <h2 class="reveal">Dúvidas comuns</h2>
+    <div class="faq-list">
+<details class="faq-item reveal"><summary>O que é terapia afirmativa?</summary><p>É uma psicoterapia que reconhece que preconceito, falta de espaços seguros e incompreensão social afetam a saúde mental. Em vez de tentar adequar você ao que a sociedade espera, o trabalho é compreender quem você é e construir ferramentas para uma vida mais autêntica e significativa.</p></details>
+<details class="faq-item reveal"><summary>A terapia é só para pessoas LGBTQIAPN+ e neurodivergentes?</summary><p>O foco do trabalho é o atendimento de pessoas LGBTQIAPN+, autistas (TEA) e com TDAH, mas a Kathlen também atende outras pessoas que buscam psicoterapia. Se você tem dúvida se o atendimento serve para o seu caso, é só perguntar pelo WhatsApp.</p></details>
+<details class="faq-item reveal"><summary>O atendimento é presencial ou online?</summary><p>Os dois. O presencial acontece no Centro de Londrina (R. Espírito Santo, 1784) e o online atende de onde você estiver.</p></details>
+<details class="faq-item reveal"><summary>Para quem a Kathlen atende?</summary><p>Adolescentes e adultos, em psicoterapia individual. Ela também oferece supervisão clínica para psicólogas e psicólogos em Terapia Afirmativa e suas interseccionalidades.</p></details>
+<details class="faq-item reveal"><summary>Quanto tempo dura cada sessão?</summary><p>Cada sessão tem 50 minutos, em horário previamente combinado.</p></details>
+<details class="faq-item reveal"><summary>Como agendo a primeira sessão?</summary><p>Pelo WhatsApp (43) 99820-4365. Não tem formulário longo: você conta brevemente o que procura e vocês conversam sobre como o trabalho pode ajudar.</p></details>
+<details class="faq-item reveal"><summary>Quais são os valores?</summary><p>Os valores e as condições são combinados diretamente pelo WhatsApp.</p></details>
+<details class="faq-item reveal"><summary>Tive o diagnóstico de autismo ou TDAH já adulto. A terapia pode ajudar?</summary><p>Sim. No diagnóstico tardio é comum que a pessoa tenha passado a vida sem acomodações e usando o masking (camuflagem) para dar conta das demandas sociais. A terapia ajuda a compreender o próprio funcionamento e a construir estratégias adaptadas a ele, sem exigir que você se camufle.</p></details>
+    </div>
+    <p class="faq-more reveal">Quer entender melhor? Leia o guia <a href="guia-terapia-afirmativa-londrina.html">Terapia afirmativa em Londrina: o que é, para quem é e como funciona</a>.</p>
+  </div>
+</section>
+
 <!-- CONTATO -->
 <section id="contato">
   <div class="sec-label reveal" style="justify-content:center">Vamos começar</div>
@@ -557,7 +590,8 @@ document.querySelectorAll('.nav-links a:not(.has-dropdown>a)').forEach(a=>{
       "hasCredential": {
         "@type": "EducationalOccupationalCredential",
         "credentialCategory": "CRP 08/30135"
-      }
+      },
+      "image": "https://psicomkat.com.br/img/kathlen-camila-psicologa-londrina.jpg"
     },
     {
       "@type": "LocalBusiness",
@@ -567,8 +601,7 @@ document.querySelectorAll('.nav-links a:not(.has-dropdown>a)').forEach(a=>{
       "url": "https://psicomkat.com.br/",
       "telephone": "+55-43-99820-4365",
       "email": "psicomkat@gmail.com",
-      "priceRange": "$$",
-      "image": "https://psicomkat.com.br/",
+      "image": "https://psicomkat.com.br/img/kathlen-camila-psicologa-londrina.jpg",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "R. Espírito Santo, 1784",
@@ -585,7 +618,13 @@ document.querySelectorAll('.nav-links a:not(.has-dropdown>a)').forEach(a=>{
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
           "opens": "08:00",
           "closes": "21:00"
         },
@@ -617,7 +656,84 @@ document.querySelectorAll('.nav-links a:not(.has-dropdown>a)').forEach(a=>{
             }
           }
         ]
+      },
+      "sameAs": [
+        "https://www.instagram.com/psicomkat/",
+        "https://www.tiktok.com/@psicomkat"
+      ],
+      "founder": {
+        "@id": "https://psicomkat.com.br/#pessoa"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://psicomkat.com.br/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é terapia afirmativa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É uma psicoterapia que reconhece que preconceito, falta de espaços seguros e incompreensão social afetam a saúde mental. Em vez de tentar adequar você ao que a sociedade espera, o trabalho é compreender quem você é e construir ferramentas para uma vida mais autêntica e significativa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A terapia é só para pessoas LGBTQIAPN+ e neurodivergentes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O foco do trabalho é o atendimento de pessoas LGBTQIAPN+, autistas (TEA) e com TDAH, mas a Kathlen também atende outras pessoas que buscam psicoterapia. Se você tem dúvida se o atendimento serve para o seu caso, é só perguntar pelo WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O atendimento é presencial ou online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Os dois. O presencial acontece no Centro de Londrina (R. Espírito Santo, 1784) e o online atende de onde você estiver."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Para quem a Kathlen atende?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Adolescentes e adultos, em psicoterapia individual. Ela também oferece supervisão clínica para psicólogas e psicólogos em Terapia Afirmativa e suas interseccionalidades."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo dura cada sessão?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada sessão tem 50 minutos, em horário previamente combinado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como agendo a primeira sessão?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pelo WhatsApp (43) 99820-4365. Não tem formulário longo: você conta brevemente o que procura e vocês conversam sobre como o trabalho pode ajudar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais são os valores?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Os valores e as condições são combinados diretamente pelo WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tive o diagnóstico de autismo ou TDAH já adulto. A terapia pode ajudar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. No diagnóstico tardio é comum que a pessoa tenha passado a vida sem acomodações e usando o masking (camuflagem) para dar conta das demandas sociais. A terapia ajuda a compreender o próprio funcionamento e a construir estratégias adaptadas a ele, sem exigir que você se camufle."
+          }
+        }
+      ]
     }
   ]
 }
