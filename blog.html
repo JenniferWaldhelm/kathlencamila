@@ -160,5 +160,12 @@ document.getElementById('hamburger').addEventListener('click',()=>{
   document.getElementById('nav-links').classList.toggle('open');
 });
 </script>
+<script>
+/* Conta no Google Analytics os cliques nos links do WhatsApp */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="api.whatsapp.com"],a[href*="wa.me"]');
+  if(a&&typeof gtag==='function')gtag('event','clique_whatsapp');
+});
+</script>
 </body>
 </html>
